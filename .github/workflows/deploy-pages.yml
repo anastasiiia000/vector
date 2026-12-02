@@ -27,11 +27,19 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
+      - name: Unpack the game archive
+        run: |
+          test -f vector-walk-game-github-pages-root.zip
+          mkdir -p site
+          unzip -q vector-walk-game-github-pages-root.zip -d site
+          test -f site/index.html
+          rm -rf site/.github
+
       - name: Upload static site
         uses: actions/upload-pages-artifact@v4
         with:
-          path: .
+          path: site
 
-      - name: Deploy static site
+      - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
